@@ -555,7 +555,7 @@
 // }
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import {
   SiReact,
   SiTailwindcss,
@@ -594,7 +594,7 @@ function TechnologyCard({ technology }) {
   const Icon = technology.icon;
 
   return (
-    <div className="group flex min-w-[220px] sm:min-w-[196px] items-center gap-3.5 rounded-xl border border-[#1A1A1A]/10 bg-[#ECEAE7] px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F98B1D] hover:bg-white shadow-[0_1px_2px_rgba(26,26,26,0.03)]">
+    <div className="group flex min-w-[200px] sm:min-w-[220px] items-center gap-3.5 rounded-xl border border-[#1A1A1A]/10 bg-[#ECEAE7] px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#f98b1d98] hover:bg-white shadow-[0_1px_2px_rgba(26,26,26,0.03)]">
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1A1A1A]/8 bg-[#E4E2DF] text-[#1A1A1A]/80 transition-all duration-200 group-hover:border-[#e27100] group-hover:text-[#1A1A1A] group-hover:bg-[#F98B1D]">
         <Icon aria-hidden="true" focusable="false" className="h-4 w-4" />
       </div>
@@ -618,6 +618,18 @@ export default function TechStack() {
     <section
       aria-label="Technology ecosystem"
       className="relative overflow-hidden border-t border-[#1A1A1A]/10 bg-[#E4E2DF] py-12 sm:py-16 select-none">
+      {/* GPU-accelerated seamless marquee keyframes */}
+      <style>{`
+        @keyframes syncxel-marquee {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+      `}</style>
+
       {/* Compact Architectural Header */}
       <div className="mx-auto mb-7 flex max-w-[1440px] flex-col gap-2 px-5 sm:flex-row sm:items-end sm:justify-between sm:px-10 lg:px-14">
         <div>
@@ -628,7 +640,7 @@ export default function TechStack() {
             </span>
           </div>
           <h2 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-[#1A1A1A]">
-            Engineered with modern, Production-grade web standards.
+            Engineered with modern, production-grade web standards.
           </h2>
         </div>
 
@@ -647,24 +659,25 @@ export default function TechStack() {
       ) : (
         <div className="relative overflow-hidden">
           {/* Smooth Warm Stone Edge Fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#E4E2DF] to-transparent sm:w-28" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#E4E2DF] to-transparent sm:w-28" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#E4E2DF] to-transparent sm:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#E4E2DF] to-transparent sm:w-24" />
 
-          <motion.div
-            className="flex w-max gap-3.5 py-1.5"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              duration: 45,
-              ease: "linear",
-              repeat: Infinity,
-            }}>
-            {[...technologies, ...technologies].map((technology, index) => (
-              <TechnologyCard
-                key={`${technology.name}-${index}`}
-                technology={technology}
-              />
-            ))}
-          </motion.div>
+          <div className="flex w-max py-1.5 [animation:syncxel-marquee_45s_linear_infinite] hover:[animation-play-state:paused]">
+            <div className="flex gap-3.5 pr-3.5">
+              {technologies.map((technology) => (
+                <TechnologyCard key={technology.name} technology={technology} />
+              ))}
+            </div>
+
+            <div aria-hidden="true" className="flex gap-3.5 pr-3.5">
+              {technologies.map((technology) => (
+                <TechnologyCard
+                  key={`${technology.name}-duplicate`}
+                  technology={technology}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </section>
