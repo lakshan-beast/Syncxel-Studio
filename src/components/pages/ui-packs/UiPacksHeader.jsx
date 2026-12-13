@@ -75,7 +75,7 @@ export default function UiPacksHeader({
         </div>
 
         {/* Filter Controls */}
-        <div className="mt-9 pt-6 border-t border-[#1A1A1A]/10 space-y-4">
+        <div className="mt-9 pt-6 border-t border-[#1A1A1A]/10 space-y-4 max-w-5xl mx-auto">
           {/* Status Filter Switch */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1A1A1A]/65">

@@ -49,7 +49,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { projectCategories } from "../../../data/projectsData";
 
 const fallbackCategories = [
-  "All Projects",
+  // "All Projects",
   "Client Projects",
   "Concept Projects",
   "Personal Projects",

@@ -416,7 +416,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }) {
             to={`/contact?option=live-demo&ref=${encodeURIComponent(
               project.title,
             )}`}
-            className="group inline-flex items-center gap-5 rounded-3xl bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] pl-4 pr-1.5 py-2 text-[10px] uppercase tracking-wider transition-colors">
+            className="group inline-flex items-center gap-5 rounded-3xl bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] pl-4 pr-1.5 py-1.5 text-[10px] uppercase tracking-wider transition-colors">
             <span>CUSTOMIZE THIS</span>
             <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#1A1A1A]">
               <LuChevronsRight className="w-3.5 h-3.5" />

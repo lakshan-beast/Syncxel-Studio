@@ -272,9 +272,9 @@ export default function AllUIPage() {
       />
 
       {/* Pro UI Packs Grid */}
-      <section className="max-w-[1440px] mx-auto py-14 sm:py-20 px-5 sm:px-10 lg:px-14">
+      <section className="max-w-[1240px] mx-auto py-14 sm:py-20 px-5 sm:px-10 lg:px-14">
         {filteredPacks.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-3 gap-y-2">
             {filteredPacks.map((pack, idx) => (
               <UiPackCard key={pack.id} pack={pack} index={idx} />
             ))}

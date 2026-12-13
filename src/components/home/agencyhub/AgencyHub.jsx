@@ -314,7 +314,7 @@ export default function AgencyHub() {
         </div>
 
         {/* 3 Engagement Option Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-3 gap-y-2">
           {ENGAGEMENT_OPTIONS.map((option, idx) => {
             const isPrimary = idx === 0;
             const actionHref = option.whatsappMsg

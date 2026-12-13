@@ -1849,7 +1849,7 @@ export default function Footer() {
               </div>
 
               {/* Bottom CTA + Direct Channel Bar */}
-              <div className="mt-6 pt-5 border-t border-[#1A1A1A]/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div className="mt-6 pt-5 border-t border-[#1A1A1A]/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-x-3 gap-y-2">
                 <Link
                   to="/contact"
                   className="group h-11 inline-flex items-center gap-4 justify-between bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-mono text-[11px] font-medium tracking-wider uppercase rounded-full pl-5 pr-1.5 transition-all duration-200 shadow-xs w-full sm:w-fit shrink-0">
@@ -1900,7 +1900,7 @@ export default function Footer() {
                   <span className="w-2.5 h-2.5 rounded-xs bg-[#1A1A1A]" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
                   {STUDIO_NAV.map((item) => (
                     <Link
                       key={item.path}
@@ -1927,7 +1927,7 @@ export default function Footer() {
                   <span className="w-2.5 h-2.5 rounded-xs bg-[#F98B1D]" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
                   {DEVHUB_NAV.map((item) => {
                     const isSoon = item.tag === "SOON";
 
@@ -1961,7 +1961,7 @@ export default function Footer() {
               </div>
 
               {/* Box 03: Unified Direct Social & Chat Docks */}
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-x-3 gap-y-2">
                 <a
                   href={whatsappUrl}
                   target="_blank"

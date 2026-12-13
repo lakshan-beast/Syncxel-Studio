@@ -105,7 +105,7 @@ const NavBar = () => {
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
             ? "py-3.5 bg-[#E4E2DF]/95 backdrop-blur-md border-b border-[#1A1A1A]/10 shadow-xl rounded-b-3xl"
-            : "py-6 sm:py-7 bg-transparent"
+            : "py-8 sm:py-7 bg-transparent"
         }`}>
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-4 flex items-center justify-between ">
           {/* TOP-LEFT: Syncxel Dual-Block Brand Lockup */}
@@ -233,7 +233,7 @@ const NavBar = () => {
               exit={{ x: "100%" }}
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
               aria-label="Main Navigation Drawer"
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[420px] bg-[#E4E2DF] text-[#1A1A1A] border-l border-[#1A1A1A]/12 shadow-2xl flex flex-col justify-between overflow-y-auto">
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-[520px] bg-[#E4E2DF] text-[#1A1A1A] border-l border-[#1A1A1A]/12 shadow-2xl flex flex-col justify-between overflow-y-auto">
               {/* Drawer Top Header */}
               <div className="p-6 sm:p-7 border-b border-[#1A1A1A]/10 flex items-center justify-between">
                 <div>
@@ -265,7 +265,7 @@ const NavBar = () => {
                     <span className="w-2 h-2 rounded-full bg-[#F98B1D]" />
                   </div>
 
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-1">
                     {STUDIO_LINKS.map((item) => {
                       const Icon = item.icon;
                       return (
@@ -302,7 +302,7 @@ const NavBar = () => {
                     </span>
                   </div>
 
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-1">
                     {DEVHUB_LINKS.map((item) => {
                       const Icon = item.icon;
                       return (

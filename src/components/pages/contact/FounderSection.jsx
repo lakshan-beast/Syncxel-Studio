@@ -188,15 +188,6 @@ export default function FounderSection() {
                 </a>
 
                 <a
-                  href="https://github.com/lakshan-beast"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-4 rounded-xl border border-[#1A1A1A]/15 bg-[#E4E2DF] hover:bg-white text-[#1A1A1A] px-6 py-2.5 text-xs font-semibold transition-colors">
-                  <FaGithub className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
-
-                <a
                   href="https://lakshan-sandeepa-dev.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -204,6 +195,15 @@ export default function FounderSection() {
                   <LuSparkles className="w-4 h-4 text-[#F98B1D]" />
                   <span>Developer Portfolio</span>
                   <LuArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href="https://github.com/lakshan-beast"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-4 rounded-xl border border-[#1A1A1A]/15 bg-[#E4E2DF] hover:bg-white text-[#1A1A1A] px-6 py-2.5 text-xs font-semibold transition-colors">
+                  <FaGithub className="w-4 h-4" />
+                  <span>GitHub</span>
                 </a>
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function FounderSection() {
               href={linkedinRecomendation}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-semibold text-[#1A1A1A]/75 hover:text-[#0A66C2] underline decoration-[#F98B1D] underline-offset-4 text-center">
+              className="text-xs font-semibold text-[#1A1A1A]/75 hover:text-[#0A66C2] underline decoration-[#F98B1D] underline-offset-4 text-center w-full">
               Verify or add a recommendation on LinkedIn ↗
             </a>
           </div>

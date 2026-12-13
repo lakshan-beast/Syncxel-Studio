@@ -53,7 +53,7 @@ export default function UiPackCard({ pack, index }) {
       className="group rounded-3xl border-2 border-[#1A1A1A]/14 bg-[#F3F1ED] hover:border-[#F98B1D]/30 overflow-hidden flex flex-col justify-between transition-all duration-200 shadow-[0_2px_12px_rgba(26,26,26,0.04)]">
       <div>
         {/* TOP VISUAL PREVIEW CANVAS */}
-        <div className="relative aspect-square w-full bg-[#1A1A1A] border-none border-[#1A1A1A]/10 overflow-hidden">
+        {/* <div className="relative aspect-square w-full bg-[#1A1A1A] border-none border-[#1A1A1A]/10 overflow-hidden">
           {pack.previewImg && !imgFailed ? (
             <img
               src={pack.previewImg}
@@ -62,7 +62,7 @@ export default function UiPackCard({ pack, index }) {
               className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-103"
             />
           ) : (
-            /* Architectural Wireframe Fallback when preview image isn't uploaded yet */
+            /* Architectural Wireframe Fallback when preview image isn't uploaded yet 
             <div className="w-full h-full p-5 flex flex-col justify-between text-white select-none bg-gradient-to-br from-[#1A1A1A] to-[#262629]">
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <div className="flex items-center gap-1.5">
@@ -75,7 +75,7 @@ export default function UiPackCard({ pack, index }) {
                 </span>
               </div>
 
-              {/* Stylized Modular Block Wireframe */}
+              {/* Stylized Modular Block Wireframe 
               <div className="my-auto py-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-[#F98B1D]/20 border border-[#F98B1D]/40 flex items-center justify-center text-[#F98B1D]">
@@ -101,23 +101,23 @@ export default function UiPackCard({ pack, index }) {
             </div>
           )}
 
-          {/* Top-Left Sales / Highlight Tag */}
+          {/* Top-Left Sales / Highlight Tag *
           {pack.sales && (
             <span className="absolute top-3 left-3 rounded-3xl bg-[#1A1A1A]/90 border border-white/15 px-3.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#F98B1D]">
               {pack.sales}
             </span>
           )}
 
-          {/* Top-Right Price Pill */}
+          {/* Top-Right Price Pill *
           <div className="absolute top-3 right-3 rounded-xl bg-[#1A1A1A]/95 border border-white/15 px-3 py-1.5 shadow-md">
             <span className="font-mono text-xs sm:text-sm font-bold text-white">
               {pack.price}
             </span>
           </div>
-        </div>
+        </div> */}
 
         {/* CARD BODY */}
-        <div className="p-6">
+        <div className="p-8">
           {/* Category & Build Status Row */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <span className="rounded-lg bg-[#1A1A1A] px-2.5 py-1  text-[9px] uppercase tracking-wider text-white">

@@ -2061,13 +2061,13 @@ const Hero = () => {
             React UI systems for developers.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1.5">
             {/* Primary Tangerine CTA with Inner White Arrow Square */}
             <a
               href={quoteWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-5 justify-between bg-[#F98B1D] hover:bg-[#ff8000] text-[#1A1A1A] font-pixe text-[11px] sm:text-xs tracking-wider uppercase rounded-3xl pl-6 pr-1.5 h-12 transition-all duration-200 shadow-sm cursor-pointer w-full min-[460px]:max-w-50">
+              className="group inline-flex items-center gap-5 justify-between bg-[#F98B1D] hover:bg-[#ff8000] text-[#1A1A1A] font-pixe text-[11px] sm:text-xs tracking-wider uppercase rounded-3xl pl-6 pr-1.5 h-12 transition-all duration-200 shadow-sm cursor-pointer min-w-60">
               <span>GET A QUOTE</span>
               <span className="w-9 h-9 rounded-3xl bg-white flex items-center justify-center text-[#1A1A1A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#ff8000]">
                 <LuChevronsRight className="w-4 h-4" />
@@ -2077,7 +2077,7 @@ const Hero = () => {
             {/* Secondary Stone Button */}
             <Link
               to="/components"
-              className="inline-flex items-center justify-center bg-[#CBC8C2] hover:bg-[#BEB9B2] text-[#1A1A1A] text-[11px] sm:text-xs tracking-wider uppercase rounded-3xl px-4 h-12 transition-all duration-200 w-full min-[460px]:max-w-50 hover:shadow-md hover:scale-105">
+              className="inline-flex items-center justify-center bg-[#CBC8C2] hover:bg-[#BEB9B2] text-[#1A1A1A] text-[11px] sm:text-xs tracking-wider uppercase rounded-3xl px-4 h-12 transition-all duration-200 min-w-60 hover:shadow-md hover:scale-105">
               EXPLORE DEVHUB
             </Link>
           </div>
