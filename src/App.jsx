@@ -243,7 +243,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import Navbar from "./components/layout/navbar/NavBar";
+import Navbar from "./components/layout/navbar/NavbarComponents";
 // import Footer from "./components/layout/footer/Footer";
 import ScrollToTop from "./components/common/ScrollTop";
 // import PageSkeletonLoader from "./components/common/PageSkeletonLoader";

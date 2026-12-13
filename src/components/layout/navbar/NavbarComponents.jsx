@@ -9,18 +9,14 @@ import {
   LuLayoutGrid,
   LuBriefcase,
   LuLayers,
-  //   LuCode,
+  LuCode,
   LuPackage,
   LuLayoutTemplate,
   LuBookOpen,
   LuSend,
 } from "react-icons/lu";
-
-import { LuCode } from "react-icons/lu";
 import { FaWhatsapp, FaTelegram } from "react-icons/fa6";
 import { STUDIO_CONFIG, getWhatsAppLink } from "../../../data/siteData";
-
-// import GitHubStarButton from "../../common/GitHubStarButton";
 
 const STUDIO_LINKS = [
   { label: "Home", path: "/", icon: LuLayoutGrid },
@@ -70,19 +66,16 @@ const NavBar = () => {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
-  // Route මාරු වෙද්දී drawer එක auto close වෙන්න
   useEffect(() => {
     setDrawerOpen(false);
   }, [location.pathname]);
 
-  // Scroll කරද්දී subtle backdrop polish එකක් එන්න
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Drawer open වුණාම background scroll lock කරන්න
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
     return () => {
@@ -94,7 +87,6 @@ const NavBar = () => {
     "Hi Syncxel Studio! I'd like to discuss a website or UI project.",
   );
 
-  // Telegram number හෝ username දෙකටම වැඩ කරන link helper එක
   const rawTelegram = (
     STUDIO_CONFIG.telegramNumber ||
     STUDIO_CONFIG.whatsappNumber ||
@@ -112,60 +104,52 @@ const NavBar = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "py-3.5 bg-[#E4E2DF]/85 backdrop-blur-md border-b border-[#1A1A1A]/8"
+            ? "py-3.5 bg-[#E4E2DF]/95 backdrop-blur-md border-b border-[#1A1A1A]/10 shadow-xl rounded-b-3xl"
             : "py-6 sm:py-7 bg-transparent"
         }`}>
-        <div className="max-w-full mx-auto px-5 sm:px-10 lg:px-14 flex items-start justify-between">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-4 flex items-center justify-between ">
           {/* TOP-LEFT: Syncxel Dual-Block Brand Lockup */}
-          {/* <div className="flex gap-3 "> */}
-            {/* <div className="flex gap-2"> */}
-              <Link
-                to="/"
-                className="group inline-flex items-center gap-3 select-none focus:outline-none"
-                aria-label="Syncxel Studio Home">
-                {/* Interlocking Dual-Block Diamond Mark */}
-                <div className="w-12 h-12 sm:w-12 sm:h-12 rounded-xl bg-[#ECEAE7] border border-[#1A1A1A]/10 flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-105">
-                  <svg
-                    viewBox="0 0 44 30"
-                    className="w-6 h-4.5"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    {/* Left Charcoal Diamond */}
-                    <path
-                      d="M15 3L27 15L15 27L3 15L15 3Z"
-                      stroke="#1A1A1A"
-                      strokeWidth="4.2"
-                    />
-                    {/* Right Tangerine Diamond */}
-                    <path
-                      d="M29 3L41 15L29 27L17 15L29 3Z"
-                      stroke="#F98B1D"
-                      strokeWidth="4.2"
-                    />
-                    {/* Interlock Overlap Cut */}
-                    <path d="M21 9L27 15" stroke="#1A1A1A" strokeWidth="4.4" />
-                  </svg>
-                </div>
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-3 select-none focus:outline-none"
+            aria-label="Syncxel Studio Home">
+            {/* Interlocking Dual-Block Diamond Mark */}
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#ECEAE7] border border-[#1A1A1A]/10 flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-105">
+              <svg
+                viewBox="0 0 44 30"
+                className="w-6 h-4.5"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                {/* Left Charcoal Diamond */}
+                <path
+                  d="M15 3L27 15L15 27L3 15L15 3Z"
+                  stroke="#1A1A1A"
+                  strokeWidth="4.2"
+                />
+                {/* Right Tangerine Diamond */}
+                <path
+                  d="M29 3L41 15L29 27L17 15L29 3Z"
+                  stroke="#F98B1D"
+                  strokeWidth="4.2"
+                />
+                {/* Interlock Overlap Cut */}
+                <path d="M21 9L27 15" stroke="#1A1A1A" strokeWidth="4.4" />
+              </svg>
+            </div>
 
-                <div className="flex items-baseline gap-2">
-                  <span className="text-lg sm:text-xl font-bold tracking-tight text-[#1A1A1A] ">
-                    Syncxel
-                  </span>
-                  <span className="font-pixel text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded bg-[#1A1A1A] text-[#E4E2DF]">
-                    STUDIO
-                  </span>
-                </div>
-              </Link>
-            {/* </div> */}
+            <div className="flex items-baseline gap-2">
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-[#1A1A1A]">
+                Syncxel
+              </span>
+              <span className="font-pixel text-[10px] tracking-wider uppercase px-1.5 py-0.5 rounded bg-[#1A1A1A] text-[#E4E2DF]">
+                STUDIO
+              </span>
+            </div>
+          </Link>
 
-            {/* <GitHubStarButton className="h-11 shrink-0 self-start sm:self-auto" /> */}
-          {/* </div> */}
-
-          {/* TOP-RIGHT: Reference-Exact Stacked Control Dock + Expandable Quick Pill */}
+          {/* TOP-RIGHT: Stacked Control Dock + Expandable Quick Pill */}
           <div className="flex items-start gap-2.5">
-            {/* Live GitHub Stars Pill */}
-
-            {/* Expandable Desktop Quick-Nav Pill (Triggered by bottom « button) */}
+            {/* Expandable Desktop Quick-Nav Pill */}
             <AnimatePresence>
               {quickNavOpen && (
                 <motion.nav
@@ -198,7 +182,7 @@ const NavBar = () => {
               )}
             </AnimatePresence>
 
-            {/* Stacked Vertical Square Dock ([=] Charcoal Top + [«] Stone Bottom) */}
+            {/* Stacked Vertical Square Dock ([=] Charcoal Top + [«] Stone Bottom on Desktop) */}
             <div className="flex flex-col rounded-xl overflow-hidden shadow-sm border border-[#1A1A1A]/10">
               {/* Top Square: Menu Drawer Trigger (=) */}
               <button
@@ -210,20 +194,13 @@ const NavBar = () => {
                 <span className="w-4 h-[1.8px] bg-white rounded-full" />
               </button>
 
-              {/* Bottom Square: Quick Bar Toggle (« / ») */}
+              {/* Bottom Square: Quick Bar Toggle (« / ») - Desktop Only */}
               <button
                 type="button"
-                onClick={() => {
-                  // Mobile වලදී කෙලින්ම drawer එක open වෙනවා; Desktop වලදී quick pill bar එක toggle වෙනවා
-                  if (window.innerWidth < 768) {
-                    setDrawerOpen(true);
-                  } else {
-                    setQuickNavOpen((prev) => !prev);
-                  }
-                }}
+                onClick={() => setQuickNavOpen((prev) => !prev)}
                 aria-label="Toggle Quick Links"
                 title={quickNavOpen ? "Collapse Quick Bar" : "Expand Quick Bar"}
-                className="w-11 h-11 sm:w-12 sm:h-12 bg-[#D3D0CA] hover:bg-[#C6C2BB] text-[#1A1A1A] flex items-center justify-center transition-colors cursor-pointer border-t border-[#1A1A1A]/8">
+                className="hidden md:flex w-12 h-12 bg-[#D3D0CA] hover:bg-[#C6C2BB] text-[#1A1A1A] items-center justify-center transition-colors cursor-pointer border-t border-[#1A1A1A]/8">
                 {quickNavOpen ? (
                   <LuChevronsRight className="w-4 h-4" />
                 ) : (

@@ -1765,7 +1765,7 @@ export default function Footer() {
     <>
       <footer
         id="footer"
-        className="relative w-full overflow-hidden bg-[#D5D1C9] text-[#1A1A1A] border-t border-[#1A1A1A]/15 pt-24 sm:pt-28 pb-10 select-none rounded-t-3xl">
+        className="relative w-full overflow-hidden scroll-mt-20 bg-[#D5D1C9] text-[#1A1A1A] border-t border-[#1A1A1A]/15 pt-24 sm:pt-28 pb-10 select-none rounded-t-3xl">
         {/* TOP-CENTER STEPPED ARCHITECTURAL DOCK */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20">
           <button
@@ -1783,7 +1783,7 @@ export default function Footer() {
             />
 
             <LuChevronUp className="w-4 h-4 text-[#F98B1D] transition-transform duration-200 group-hover:-translate-y-0.5" />
-            <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
+            <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase whitespace-nowrap">
               BACK TO TOP
             </span>
           </button>
@@ -1849,31 +1849,37 @@ export default function Footer() {
               </div>
 
               {/* Bottom CTA + Direct Channel Bar */}
-              <div className="mt-3 pt-4 border-t border-[#1A1A1A]/10 flex flex-wrap items-center justify-between sm:justify-normal gap-2 ">
+              <div className="mt-6 pt-5 border-t border-[#1A1A1A]/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-5 justify-between bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-mono text-[11px] sm:text-xs tracking-wider uppercase rounded-4xl pl-6 pr-1.5 py-2 sm:py-1 sm:pr-1 transition-all duration-200 shadow-xs w-full sm:w-fit">
-                  <span>START PROJECT</span>
-                  <span className="w-10 h-10 sm:w-9 sm:h-9 rounded-4xl bg-white flex items-center justify-center text-[#1A1A1A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#E0760C]">
-                    <LuChevronsRight className="w-4 h-4 " />
+                  className="group h-11 inline-flex items-center gap-4 justify-between bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-mono text-[11px] font-medium tracking-wider uppercase rounded-full pl-5 pr-1.5 transition-all duration-200 shadow-xs w-full sm:w-fit shrink-0">
+                  <span className="whitespace-nowrap">START PROJECT</span>
+                  <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#1A1A1A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#E0760C]">
+                    <LuChevronsRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>
 
-                {/* Instant Email Copy Chip */}
+                {/* Instant Email Copy Chip - Matched h-11 & rounded-full */}
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="group inline-flex items-center justify-between gap-3.5 rounded-xl border border-[#1A1A1A]/14 bg-[#E4E2DF] hover:bg-[#1A1A1A] hover:text-white px-4 py-3 sm:py-2.5 text-xs font-mono text-[#1A1A1A] transition-colors cursor-pointer w-full sm:w-fit"
+                  className="group h-11 inline-flex items-center justify-between gap-3 rounded-full border border-[#1A1A1A]/14 bg-[#E4E2DF] hover:bg-[#1A1A1A] hover:text-white pl-5 pr-1.5 text-xs font-mono text-[#1A1A1A] transition-colors cursor-pointer w-full sm:w-fit min-w-0"
                   title="Click to copy studio email">
-                  <span>{STUDIO_CONFIG.email}</span>
-                  {copiedEmail ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#F98B1D]">
+                  <span className="truncate">
+                    {copiedEmail ? "COPIED TO CLIPBOARD" : STUDIO_CONFIG.email}
+                  </span>
+                  <span
+                    className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center transition-colors ${
+                      copiedEmail
+                        ? "bg-[#F98B1D] text-[#1A1A1A]"
+                        : "bg-white/85 group-hover:bg-[#F98B1D] text-[#1A1A1A]"
+                    }`}>
+                    {copiedEmail ? (
                       <LuCheck className="w-3.5 h-3.5" />
-                      COPIED
-                    </span>
-                  ) : (
-                    <LuCopy className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
-                  )}
+                    ) : (
+                      <LuCopy className="w-3.5 h-3.5" />
+                    )}
+                  </span>
                 </button>
               </div>
             </motion.div>
@@ -1922,47 +1928,68 @@ export default function Footer() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {DEVHUB_NAV.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className="group flex items-center justify-between rounded-xl border border-[#1A1A1A]/10 bg-[#E4E2DF] hover:bg-[#1A1A1A] hover:text-white px-3.5 py-3 text-xs font-semibold transition-all duration-150">
-                      <span className="truncate">{item.label}</span>
-                      <span className="ml-2 shrink-0 rounded bg-[#1A1A1A]/10 group-hover:bg-[#F98B1D] group-hover:text-[#1A1A1A] px-1.5 py-0.5 font-mono text-[9px] font-bold">
-                        {item.tag}
-                      </span>
-                    </Link>
-                  ))}
+                  {DEVHUB_NAV.map((item) => {
+                    const isSoon = item.tag === "SOON";
+
+                    if (isSoon) {
+                      return (
+                        <div
+                          key={item.path}
+                          aria-disabled="true"
+                          className="flex items-center justify-between rounded-xl border border-[#1A1A1A]/8 bg-[#E4E2DF]/60 px-3.5 py-3 text-xs font-semibold text-[#1A1A1A]/50 cursor-not-allowed">
+                          <span className="truncate">{item.label}</span>
+                          <span className="ml-2 shrink-0 rounded border border-dashed border-[#1A1A1A]/25 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#1A1A1A]/50">
+                            {item.tag}
+                          </span>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className="group flex items-center justify-between rounded-xl border border-[#1A1A1A]/10 bg-[#E4E2DF] hover:bg-[#1A1A1A] hover:text-white px-3.5 py-3 text-xs font-semibold transition-all duration-150">
+                        <span className="truncate">{item.label}</span>
+                        <span className="ml-2 shrink-0 rounded bg-[#1A1A1A]/10 group-hover:bg-[#F98B1D] group-hover:text-[#1A1A1A] px-1.5 py-0.5 font-mono text-[9px] font-bold">
+                          {item.tag}
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Box 03: Direct Social & Chat Docks */}
-              <div className="grid grid-cols-3 gap-2">
+              {/* Box 03: Unified Direct Social & Chat Docks */}
+              <div className="grid grid-cols-3 gap-2.5">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-center gap-2 rounded-xl  bg-[#e9f3eb] hover:bg-[#d0f0d7] text-[#00ff33] py-3.5 px-3 text-xs font-semibold transition-colors shadow-2xs">
-                  <FaWhatsapp className="w-5 h-5 text-[#25D366]" />
-                  <span  className="hidden sm:flex">WhatsApp</span>
+                  aria-label="WhatsApp"
+                  className="group h-11 flex items-center justify-center gap-2 rounded-xl border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] px-3 text-xs font-semibold transition-colors shadow-2xs">
+                  <FaWhatsapp className="w-4 h-4 shrink-0 text-[#25D366]" />
+                  <span className="hidden sm:inline">WhatsApp</span>
                 </a>
 
                 <a
                   href={telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-center gap-2 rounded-xl border border-[#1A1A1A]/14 bg-[#eaeff3] hover:bg-[#d7e5f0] text-[#1A1A1A] py-3.5 px-3 text-xs font-semibold transition-colors shadow-2xs">
-                  <FaTelegram className="w-5 h-5 text-[#229ED9]" />
-                  <span className="hidden sm:flex">Telegram</span>
+                  aria-label="Telegram"
+                  className="group h-11 flex items-center justify-center gap-2 rounded-xl border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] px-3 text-xs font-semibold transition-colors shadow-2xs">
+                  <FaTelegram className="w-4 h-4 shrink-0 text-[#229ED9]" />
+                  <span className="hidden sm:inline">Telegram</span>
                 </a>
 
                 <a
                   href="https://github.com/lakshan-beast"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-center gap-2 rounded-xl border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-white text-[#1A1A1A] py-3.5 px-3 text-xs font-semibold transition-colors shadow-2xs">
-                  <FaGithub className="w-5 h-5 text-[#1A1A1A]" />
-                  <span  className="hidden sm:flex">GitHub</span>
+                  aria-label="GitHub"
+                  className="group h-11 flex items-center justify-center gap-2 rounded-xl border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] px-3 text-xs font-semibold transition-colors shadow-2xs">
+                  <FaGithub className="w-4 h-4 shrink-0 text-[#1A1A1A] group-hover:text-white transition-colors" />
+                  <span className="hidden sm:inline">GitHub</span>
                 </a>
               </div>
             </motion.div>
@@ -1994,12 +2021,12 @@ export default function Footer() {
               </span>
             </div>
 
-            {/* Real-World Legal Modal Triggers */}
+            {/* Real-World Legal Modal Triggers - Equal Height Pills */}
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={() => openLegal("terms")}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                className="h-8 inline-flex items-center gap-1.5 rounded-lg border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white px-3 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
                 <LuShieldCheck className="w-3.5 h-3.5 text-[#F98B1D]" />
                 <span>TERMS [6]</span>
               </button>
@@ -2007,14 +2034,14 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => openLegal("licenses")}
-                className="rounded-lg border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                className="h-8 inline-flex items-center rounded-lg border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white px-3 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
                 LICENSES &amp; REFUNDS
               </button>
 
               <button
                 type="button"
                 onClick={() => openLegal("privacy")}
-                className="rounded-lg border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                className="h-8 inline-flex items-center rounded-lg border border-[#1A1A1A]/14 bg-[#F3F1ED] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white px-3 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer">
                 PRIVACY
               </button>
             </div>
