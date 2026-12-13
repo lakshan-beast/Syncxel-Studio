@@ -142,7 +142,7 @@ export default function UiPackCard({ pack, index }) {
       </div>
 
       {/* BOTTOM ACTION BAR */}
-      <div className="px-6 pb-6 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+      <div className="px-6 pb-6 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-x-2.5 gap-y-1.5">
         {isAvailableToBuy ? (
           <a
             href={pack.checkoutUrl}

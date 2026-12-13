@@ -28,7 +28,7 @@ export default function UiPacksBundleBanner() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 shrink-0">
           <a
             href={customPackUrl}
             target="_blank"

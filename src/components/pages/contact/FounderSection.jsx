@@ -75,7 +75,7 @@ export default function FounderSection() {
             href={linkedinProfile}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-6 self-start lg:self-auto rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white px-4 py-3 text-xs font-semibold transition-colors shadow-2xs">
+            className="group inline-flex items-center gap-6 self-start lg:self-auto rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white px-4 py-3 text-xs font-semibold transition-colors shadow-2xs w-full sm:w-fit">
             <FaLinkedin className="w-4 h-4" />
             <span>Write a Recommendation on LinkedIn</span>
             <LuArrowUpRight className="w-4 h-4" />
@@ -88,11 +88,11 @@ export default function FounderSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="rounded-2xl border border-[#1A1A1A]/14 bg-[#F3F1ED] p-0 shadow-[0_2px_12px_rgba(26,26,26,0.04)] ">
+          className="rounded-2xl border border-[#1A1A1A]/14 bg-[#F3F1ED] p-0 shadow-[0_2px_12px_rgba(26,26,26,0.04)] max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ">
             {/* Founder Portrait / Architectural Monogram Block (4 Cols) */}
             <div className="lg:col-span-4">
-              <div className="relative rounded-2xl border-none border-[#1A1A1A]/12 bg-[#1A1A1A] overflow-hidden aspect-[4/3] lg:aspect-square flex flex-col items-center justify-center p-6 text-white">
+              <div className="relative rounded-2xl border-none border-[#1A1A1A]/12 bg-[#1A1A1A] overflow-hidden aspect-square flex flex-col items-center justify-center p-6 text-white">
                 {/* Save your photo as public/founder.jpg to display it automatically */}
                 {!imgError ? (
                   <img
@@ -118,7 +118,7 @@ export default function FounderSection() {
                 )}
 
                 {/* Bottom Verified Badge Overlay */}
-                <div className="absolute bottom-3 left-3 right-3 rounded-3xl bg-[#1A1A1A]/90 backdrop-blur-xs border border-white/10 px-6 py-2 flex items-center justify-between text-xs">
+                <div className="absolute bottom-3 left-3 right-3 rounded-3xl bg-[#1A1A1A]/90 backdrop-blur-xs border border-white/10 px-6 py-2.5 flex items-center justify-between text-xs">
                   <span className="font-mono text-[10px] text-[#E4E2DF]">
                     KANDY, SRI LANKA
                   </span>
@@ -142,7 +142,7 @@ export default function FounderSection() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1A1A1A]">
+                <h3 className="text-2xl sm:text-3xl font-semibold font-sans tracking-tight text-[#1A1A1A]">
                   {STUDIO_CONFIG.founder}
                 </h3>
               </div>
@@ -178,6 +178,14 @@ export default function FounderSection() {
               {/* Founder Social & Portfolio Links */}
               <div className="pt-3 border-t border-[#1A1A1A]/10 flex flex-wrap items-center gap-2">
                 <a
+                  href="https://github.com/lakshan-beast"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-4 rounded-xl border border-[#1A1A1A]/15 bg-[#E4E2DF] hover:bg-white text-[#1A1A1A] px-6 py-2.5 text-xs font-semibold transition-colors">
+                  <FaGithub className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+                <a
                   href={linkedinProfile}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -195,15 +203,6 @@ export default function FounderSection() {
                   <LuSparkles className="w-4 h-4 text-[#F98B1D]" />
                   <span>Developer Portfolio</span>
                   <LuArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href="https://github.com/lakshan-beast"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-4 rounded-xl border border-[#1A1A1A]/15 bg-[#E4E2DF] hover:bg-white text-[#1A1A1A] px-6 py-2.5 text-xs font-semibold transition-colors">
-                  <FaGithub className="w-4 h-4" />
-                  <span>GitHub</span>
                 </a>
               </div>
             </div>
