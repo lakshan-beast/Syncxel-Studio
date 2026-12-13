@@ -3,7 +3,7 @@ import { HiOutlineBookOpen } from "react-icons/hi2";
 
 import DocsSidebar from "./DocsSidebar";
 import DocsContent from "./DocsContent";
-import { docsPreviewContent } from "../../../data/docsPreviewData";
+import { docsPreviewContent } from "../../src/data/docsPreviewData";
 
 export default function DocsWindow() {
   const [activeCategory, setActiveCategory] = useState("quick-start");

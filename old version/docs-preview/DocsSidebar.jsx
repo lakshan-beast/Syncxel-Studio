@@ -1,6 +1,6 @@
 import React from "react";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
-import { previewCategories } from "../../../data/docsPreviewData";
+import { previewCategories } from "../../src/data/docsPreviewData";
 
 export default function DocsSidebar({ activeCategory, onSelect }) {
   return (

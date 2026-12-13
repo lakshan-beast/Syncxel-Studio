@@ -217,9 +217,11 @@ export default function WhySyncxel() {
 
           <Link
             to="/projects"
-            className="group inline-flex items-center justify-between gap-4 self-start lg:self-auto rounded-4xl border border-[#1A1A1A]/15 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white px-6 py-4 font-mono text-[10px] uppercase tracking-wider transition-colors w-full sm:w-fit">
-            <span>VIEW ALL WORK &amp; DEMOS</span>
-            <LuArrowUpRight className="w-4 h-4 text-[#F98B1D]" />
+            className="group inline-flex items-center justify-between gap-4 self-start lg:self-auto h-11 rounded-full border border-[#1A1A1A]/15 bg-[#F3F1ED] hover:bg-[#1A1A1A] hover:text-white pl-5 pr-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors w-fit">
+            <span className="whitespace-nowrap">VIEW ALL WORK &amp; DEMOS</span>
+            <span className="w-8 h-8 rounded-full bg-white/85 group-hover:bg-[#F98B1D] flex items-center justify-center text-[#1A1A1A] transition-colors">
+              <LuArrowUpRight className="w-3.5 h-3.5" />
+            </span>
           </Link>
         </div>
 
@@ -230,7 +232,7 @@ export default function WhySyncxel() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="rounded-2xl border border-[#1A1A1A]/14 bg-[#F3F1ED] p-6 sm:p-9 lg:p-10 shadow-[0_2px_12px_rgba(26,26,26,0.04)] max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A1A1A] px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-[#F98B1D]">
@@ -269,21 +271,23 @@ export default function WhySyncxel() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col justify-end gap-x-3 gap-y-2 lg:border-l lg:border-[#1A1A1A]/10 lg:pl-8">
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col justify-end gap-2.5 lg:border-l lg:border-[#1A1A1A]/10 lg:pl-8">
               <Link
                 to="/projects"
-                className="group inline-flex items-center justify-between rounded-4xl bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-mono text-[11px] uppercase tracking-wider pl-6 pr-1.5 py-2 transition-colors">
-                <span>EXPLORE DEMO DETAILS</span>
-                <span className="w-10 h-10 rounded-4xl bg-white flex items-center justify-center text-[#1A1A1A] transition-transform group-hover:translate-x-0.5">
-                  <LuChevronsRight className="w-4 h-4" />
+                className="group w-full h-11 inline-flex items-center justify-between gap-3 rounded-full bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-mono text-[11px] font-medium uppercase tracking-wider pl-5 pr-1.5 transition-colors">
+                <span className="whitespace-nowrap">EXPLORE DEMO DETAILS</span>
+                <span className="w-8 h-8 shrink-0 rounded-full bg-white flex items-center justify-center text-[#1A1A1A] transition-transform group-hover:translate-x-0.5">
+                  <LuChevronsRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
 
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center gap-3.5 rounded-xl border border-[#1A1A1A]/15 bg-[#dff7dc] hover:bg-[#8dfc93] text-[#00ff40] hover:text-white px-4 py-3 text-xs font-bold transition-colors">
-                <FaWhatsapp className="w-6 h-6 text-[#25D366] text-center" />
-                <span>Request This Storefront For Your Brand</span>
+                className="group w-full h-11 inline-flex items-center justify-between gap-3 rounded-full bg-[#1A1A1A] hover:bg-[#2A2A2A] text-white font-mono text-[11px] font-medium uppercase tracking-wider pl-5 pr-1.5 transition-colors">
+                <span className="whitespace-nowrap">REQUEST THIS STOREFRONT</span>
+                <span className="w-8 h-8 shrink-0 rounded-full bg-[#25D366] flex items-center justify-center text-[#1A1A1A] transition-transform group-hover:scale-105">
+                  <FaWhatsapp className="w-4 h-4" />
+                </span>
               </Link>
             </div>
           </div>
@@ -315,7 +319,7 @@ export default function WhySyncxel() {
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-2 px-2 text-xs leading-relaxed text-[#1A1A1A]/75">
+                  <p className="mt-2 text-xs leading-relaxed text-[#1A1A1A]/75">
                     {pillar.description}
                   </p>
                 </div>
