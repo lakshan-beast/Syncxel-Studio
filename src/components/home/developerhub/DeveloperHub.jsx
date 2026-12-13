@@ -415,7 +415,7 @@ const DEVHUB_MODULES = [
     description:
       "Setup guides, Tailwind CSS v4 architecture patterns, and deployment checklists for React developers.",
     path: "/docs",
-    cta: "Preview Docs",
+    cta: "In Development",
     icon: LuBookOpen,
   },
 ];
@@ -456,9 +456,64 @@ export default function DeveloperHub() {
         </div>
 
         {/* 4 Modular Bento Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-2 sm:gap4 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 w-full">
           {DEVHUB_MODULES.map((mod, idx) => {
             const Icon = mod.icon;
+            const isComingSoon = mod.badge === "COMING SOON";
+
+            const cardContent = (
+              <>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1A1A1A] text-[#F98B1D] transition-transform duration-200 group-hover:scale-105">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <span className="font-mono text-[11px] font-bold text-[#1A1A1A]/55 whitespace-nowrap">
+                        MODULE // {mod.index}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider ${
+                        isComingSoon
+                          ? "bg-[#E4E2DF] text-[#1A1A1A]/65"
+                          : "bg-[#F98B1D]/20 text-[#1A1A1A]"
+                      }`}>
+                      {mod.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-bold tracking-tight text-[#1A1A1A]">
+                    {mod.title}
+                  </h3>
+
+                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#1A1A1A]/75">
+                    {mod.description}
+                  </p>
+                </div>
+
+                <div
+                  className={`mt-6 pt-3.5 border-t border-[#1A1A1A]/8 flex items-center justify-between text-xs font-bold uppercase tracking-wider ${
+                    isComingSoon ? "text-[#1A1A1A]/45" : "text-[#1A1A1A]"
+                  }`}>
+                  <span>{mod.cta}</span>
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+                      isComingSoon
+                        ? "bg-[#E4E2DF]/70 text-[#1A1A1A]/40"
+                        : "bg-[#E4E2DF] group-hover:bg-[#1A1A1A] group-hover:text-[#F98B1D]"
+                    }`}>
+                    {isComingSoon ? (
+                      <span className="font-mono text-xs">—</span>
+                    ) : (
+                      <LuArrowUpRight className="w-4 h-4" />
+                    )}
+                  </span>
+                </div>
+              </>
+            );
+
             return (
               <motion.div
                 key={mod.index}
@@ -466,46 +521,19 @@ export default function DeveloperHub() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}>
-                <Link
-                  to={mod.path}
-                  className="group h-full rounded-2xl border-2 border-[#1A1A1A]/12 bg-[#F3F1ED] hover:bg-white hover:border-[#F98B1D]/30 p-8 flex flex-col justify-between transition-all duration-200 shadow-[0_2px_10px_rgba(26,26,26,0.1)]">
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A1A1A] text-[#F98B1D] transition-transform duration-200 group-hover:scale-105">
-                          <Icon className="w-5 h-5" />
-                        </span>
-                        <span className="font-mono text-xs font-bold text-[#1A1A1A]/50">
-                          MODULE // {mod.index}
-                        </span>
-                      </div>
-
-                      <span
-                        className={`rounded-lg px-3.5 py-1 font-mono text-[9px] uppercase tracking-wider ${
-                          mod.badge === "COMING SOON"
-                            ? "bg-[#E4E2DF] text-[#1A1A1A]/70"
-                            : "bg-[#F98B1D]/20 text-[#1A1A1A]"
-                        }`}>
-                        {mod.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl font-bold tracking-tight text-[#1A1A1A]">
-                      {mod.title}
-                    </h3>
-
-                    <p className="mt-2.5 px-3 text-xs sm:text-sm leading-relaxed text-[#1A1A1A]/75">
-                      {mod.description}
-                    </p>
+                {isComingSoon ? (
+                  <div
+                    aria-disabled="true"
+                    className="h-full rounded-2xl border-2 border-[#1A1A1A]/10 bg-[#F3F1ED]/80 p-6 xl:p-7 flex flex-col justify-between cursor-not-allowed select-none">
+                    {cardContent}
                   </div>
-
-                  <div className="mt-3 pt-2 border-t border-[#1A1A1A]/8 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">
-                    <span>{mod.cta}</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E4E2DF] group-hover:bg-[#1A1A1A] group-hover:text-[#F98B1D] transition-colors">
-                      <LuArrowUpRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </Link>
+                ) : (
+                  <Link
+                    to={mod.path}
+                    className="group h-full rounded-2xl border-2 border-[#1A1A1A]/12 bg-[#F3F1ED] hover:bg-white hover:border-[#F98B1D]/30 p-6 xl:p-7 flex flex-col justify-between transition-all duration-200 shadow-[0_2px_10px_rgba(26,26,26,0.1)]">
+                    {cardContent}
+                  </Link>
+                )}
               </motion.div>
             );
           })}

@@ -2061,7 +2061,7 @@ const Hero = () => {
             React UI systems for developers.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
             {/* Primary Tangerine CTA with Inner White Arrow Square */}
             <a
               href={quoteWhatsAppUrl}
